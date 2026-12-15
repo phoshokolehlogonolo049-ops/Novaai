@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101225">
+<title>NovaAI — Your everyday AI workspace</title>
+<style>
+:root{--bg:#0b0d19;--panel:#14172a;--panel2:#1a1e35;--line:#292e49;--text:#f4f5ff;--muted:#a5aac5;--purple:#8b7cff;--cyan:#5ed9e6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#282354 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 26px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.5px}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#101225;font-weight:900}
+.tag{font-size:11px;color:#c9c4ff;border:1px solid #514a86;border-radius:20px;padding:5px 9px}
+.hero{padding:26px 0 24px}.eyebrow{color:var(--cyan);font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.gradient{background:linear-gradient(90deg,#b6aaff,#6ce5e8);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:610px;margin:0}
+.layout{display:grid;grid-template-columns:255px 1fr;gap:18px;margin-top:18px}.side,.work{background:rgba(20,23,42,.92);border:1px solid var(--line);border-radius:20px}.side{padding:14px;height:max-content}.side h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;padding:4px 9px}.tool{display:flex;align-items:center;gap:11px;width:100%;padding:11px 10px;border:0;border-radius:12px;background:transparent;color:#d8daf0;text-align:left;margin:3px 0}.tool:hover,.tool.active{background:#292747;color:white}.ico{width:30px;height:30px;border-radius:9px;background:#252943;display:grid;place-items:center}
+.work{padding:22px;min-height:460px}.worktop{display:flex;justify-content:space-between;align-items:center;gap:10px}.work h2{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}.preview{font-size:11px;color:#f2d69b;background:#47371d;border:1px solid #73592a;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.prompt{margin-top:24px;background:#0e1120;border:1px solid var(--line);border-radius:16px;padding:14px}.prompt label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.prompt textarea{width:100%;min-height:145px;resize:vertical;background:transparent;border:0;outline:0;color:white}.prompt textarea::placeholder{color:#747b9d}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #252943;padding-top:12px}.hint{font-size:11px;color:#838aa9}.primary{border:0;border-radius:11px;padding:10px 17px;color:#101225;font-weight:800;background:linear-gradient(100deg,#a99aff,#65e0e8)}.output{margin-top:16px;display:none;background:#101426;border:1px solid var(--line);border-radius:15px;padding:16px;white-space:pre-wrap;color:#e6e8fa}.output.show{display:block}.output strong{display:block;color:var(--cyan);font-size:12px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.mini{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.mini b{display:block;margin:6px 0}.mini span{font-size:12px;color:var(--muted)}
+footer{color:#777f9f;text-align:center;font-size:11px;padding:25px 0 10px}
+@media(max-width:760px){.shell{padding:15px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.side h3{grid-column:1/-1}.tool{font-size:12px;padding:8px}.work{padding:17px}.cards{grid-template-columns:1fr}.hero h1{letter-spacing:-1.4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="logo">N</div>NovaAI</div><span class="tag">EARLY ACCESS</span></header>
+<section class="hero"><div class="eyebrow">One workspace. Many possibilities.</div><h1>Make more happen<br><span class="gradient">with AI.</span></h1><p>Your everyday workspace for ideas, writing, learning and creating. Choose a tool and give it a try.</p></section>
+<div class="cards">
+  <div class="mini">💬<b>Ask anything</b><span>Get help exploring ideas and questions.</span></div>
+  <div class="mini">✍️<b>Create faster</b><span>Draft, rewrite and organise your words.</span></div>
+  <div class="mini">🚀<b>Keep learning</b><span>Break down topics into simpler steps.</span></div>
+</div>
+<div class="layout">
+<aside class="side"><h3>Your AI tools</h3>
+<button class="tool active" data-tool="chat"><span class="ico">💬</span>AI Chat</button>
+<button class="tool" data-tool="writer"><span class="ico">✍️</span>AI Writer</button>
+<button class="tool" data-tool="summary"><span class="ico">📝</span>AI Summarizer</button>
+<button class="tool" data-tool="study"><span class="ico">🎓</span>Study Helper</button>
+<button class="tool" data-tool="business"><span class="ico">💡</span>Business Ideas</button>
+<button class="tool" data-tool="caption"><span class="ico">📱</span>Caption Maker</button>
+</aside>
+<main class="work">
+<div class="worktop"><div><h2 id="toolTitle">AI Chat</h2><div class="sub" id="toolDesc">Ask a question or explore an idea.</div></div><span class="preview">DEMO MODE</span></div>
+<div class="prompt"><label for="userPrompt">YOUR PROMPT</label><textarea id="userPrompt" placeholder="What would you like help with?"></textarea><div class="actions"><span class="hint">Starter preview — live AI connection not set up yet.</span><button class="primary" id="runBtn">Try demo →</button></div></div>
+<div class="output" id="output"><strong>DEMO RESPONSE</strong><span id="answer"></span></div>
+</main></div>
+<footer>NovaAI © 2026 · Built for curious minds everywhere · Demo version</footer>
+</div>
+<script>
+const tools={
+chat:["AI Chat","Ask a question or explore an idea.","Ask me to explain a topic, brainstorm ideas or help you plan something."],
+writer:["AI Writer","Draft, rewrite or improve text.","Tell me what you want to write, who it is for and the tone you want."],
+summary:["AI Summarizer","Turn long text into a shorter overview.","Paste the text you want summarised and tell me how short it should be."],
+study:["Study Helper","Make difficult topics easier to understand.","Enter a school topic and your grade or level. Ask for a simple explanation."],
+business:["Business Ideas","Explore possible business ideas.","Tell me your interests, budget and how much time you have."],
+caption:["Caption Maker","Create captions for social media.","Describe your post and choose a vibe: funny, professional, exciting or informative."]
+};
+let current="chat";
+document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+ current=btn.dataset.tool;document.getElementById("toolTitle").textContent=tools[current][0];
+ document.getElementById("toolDesc").textContent=tools[current][1];
+ document.getElementById("userPrompt").placeholder=tools[current][2];
+ document.getElementById("output").classList.remove("show");
+}));
+document.getElementById("runBtn").addEventListener("click",()=>{
+ const p=document.getElementById("userPrompt").value.trim();if(!p){document.getElementById("userPrompt").focus();return}
+ const messages={
+ chat:"This is the NovaAI chat preview. Your prompt was received: “"+p+"”\n\nWhen a live AI model is connected, this area will show its answer.",
+ writer:"Writing request received: “"+p+"”\n\nA live AI connection will generate the requested draft here. Remember to review and edit AI-generated writing.",
+ summary:"Text received for summarising.\n\nA live AI connection will produce a concise summary here. For now, this is only a demonstration.",
+ study:"Study topic received: “"+p+"”\n\nA live AI connection will explain the topic step by step and can create practice questions.",
+ business:"Business request received: “"+p+"”\n\nA live AI connection will suggest ideas and help compare startup costs, customers and ways to earn.",
+ caption:"Caption request received: “"+p+"”\n\nA live AI connection will generate caption options and relevant hashtags."
+ };
+ document.getElementById("answer").textContent=messages[current];
+ document.getElementById("output").classList.add("show");
+});
+</script>
+</body></html>
