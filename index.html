@@ -62,18 +62,56 @@ document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=
  document.getElementById("userPrompt").placeholder=tools[current][2];
  document.getElementById("output").classList.remove("show");
 }));
-document.getElementById("runBtn").addEventListener("click",()=>{
- const p=document.getElementById("userPrompt").value.trim();if(!p){document.getElementById("userPrompt").focus();return}
- const messages={
- chat:"This is the NovaAI chat preview. Your prompt was received: “"+p+"”\n\nWhen a live AI model is connected, this area will show its answer.",
- writer:"Writing request received: “"+p+"”\n\nA live AI connection will generate the requested draft here. Remember to review and edit AI-generated writing.",
- summary:"Text received for summarising.\n\nA live AI connection will produce a concise summary here. For now, this is only a demonstration.",
- study:"Study topic received: “"+p+"”\n\nA live AI connection will explain the topic step by step and can create practice questions.",
- business:"Business request received: “"+p+"”\n\nA live AI connection will suggest ideas and help compare startup costs, customers and ways to earn.",
- caption:"Caption request received: “"+p+"”\n\nA live AI connection will generate caption options and relevant hashtags."
- };
- document.getElementById("answer").textContent=messages[current];
- document.getElementById("output").classList.add("show");
+document.getElementById("runBtn").addEventListener("click",async()=>{
+ 
+const p = document.getElementById("userPrompt").value.trim();
+
+if (!p) {
+  document.getElementById("userPrompt").focus();
+  return;
+}
+
+const answer = document.getElementById("answer");
+const output = document.getElementById("output");
+const btn = document.getElementById("runBtn");
+
+btn.disabled = true;
+answer.textContent = "NovaAI is thinking...";
+output.classList.add("show");
+
+try {
+  const response = await fetch(
+    "https://cool-sunset-843d.phoshokolehlogonolo049.workers.dev",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: [
+          { role: "user", content: p }
+        ]
+      })
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  answer.textContent = data.response || "No response received.";
+
+} catch (error) {
+  answer.textContent =
+    "Sorry, NovaAI couldn't respond. Please try again.";
+  console.error(error);
+
+} finally {
+  btn.disabled = false;
+}
 });
+
 </script>
 </body></html>
